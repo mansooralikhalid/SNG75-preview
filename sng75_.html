@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SNG75 — Entreprise de Nettoyage</title>
+  <meta name="description" content="SNG75 propose des services de nettoyage professionnels, éco-responsables et sur mesure en Île-de-France." />
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --blue:#1167d8;--blue2:#0d8ee8;--blue-dark:#071f46;--soft:#f3f9ff;--soft2:#eaf4ff;
+      --text:#0c1930;--muted:#5d6b81;--line:#dce9f7;--white:#fff;
+      --shadow:0 18px 50px rgba(8,45,100,.10);--shadow2:0 12px 32px rgba(8,45,100,.08);--radius:26px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0} html{scroll-behavior:smooth}
+    body{font-family:Inter,Arial,sans-serif;color:var(--text);background:#fbfdff;line-height:1.6;overflow-x:hidden}
+    img{max-width:100%;display:block} a{text-decoration:none;color:inherit}
+    .container{width:min(1160px,92%);margin:auto}
+    .topbar{background:#fff;border-bottom:1px solid var(--line);font-size:13px;color:#243750}
+    .topbar .container{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:10px 0;flex-wrap:wrap}
+    .topbar .left,.topbar .right{display:flex;align-items:center;gap:22px;flex-wrap:wrap}.mini{display:flex;align-items:center;gap:8px}.mini svg{width:17px;height:17px;color:var(--blue)}
+    .nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+    .nav .container{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:18px 0}
+    .brand{display:flex;align-items:center;text-decoration:none;line-height:1}.brand-logo{height:64px;width:auto;max-width:230px;display:block;object-fit:contain}.brand-text{position:absolute;left:-9999px}
+    @media(max-width:760px){.brand-logo{height:52px;max-width:190px}}
+    .navlinks{display:flex;align-items:center;gap:34px;font-weight:700;font-size:14px;color:#111f35}.navlinks a{position:relative}.navlinks a:hover,.navlinks a.active{color:var(--blue)}.navlinks a.active:after{content:"";position:absolute;left:0;right:0;bottom:-11px;height:2px;background:var(--blue);border-radius:10px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:16px;padding:14px 22px;font-weight:800;font-size:15px;cursor:pointer;transition:.2s ease;white-space:nowrap}.btn svg{width:19px;height:19px}.btn-primary{background:linear-gradient(135deg,var(--blue),#0757c5);color:#fff;box-shadow:0 12px 25px rgba(17,103,216,.25)}.btn-primary:hover{transform:translateY(-1px);box-shadow:0 18px 36px rgba(17,103,216,.30)}.btn-outline{background:#fff;color:var(--blue);border:1px solid #b9d7ff}
+    .mobile-menu{display:none;background:none;border:0;color:#0c1930}.mobile-menu svg{width:30px;height:30px}
+    .hero{background:radial-gradient(circle at 80% 20%,#dff1ff 0,#fbfdff 46%,#fff 100%);padding:78px 0 52px;overflow:hidden}.hero-grid{display:grid;grid-template-columns:1fr .9fr;gap:50px;align-items:center}.tag{display:inline-flex;align-items:center;gap:8px;border-radius:999px;background:#e9f3ff;color:#1263d2;font-weight:800;font-size:13px;padding:8px 13px;margin-bottom:20px}.tag svg{width:16px;height:16px}
+    h1{font-size:clamp(40px,5.3vw,70px);line-height:1.02;letter-spacing:-.06em;color:#061a3e;margin-bottom:22px}.hero p{font-size:18px;color:var(--muted);max-width:620px;margin-bottom:28px}.hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:30px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:610px}.stat{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px 17px;box-shadow:var(--shadow2)}.stat b{display:block;color:var(--blue);font-size:24px;line-height:1.1}.stat span{font-size:13px;color:var(--muted);font-weight:700}
+    .hero-card{position:relative}.hero-img{border-radius:34px;overflow:hidden;border:10px solid #fff;box-shadow:var(--shadow)}.hero-img img{width:100%;height:560px;object-fit:cover}.quality{position:absolute;left:-22px;bottom:34px;width:min(290px,80%);background:#fff;border:1px solid var(--line);border-radius:22px;padding:17px;box-shadow:var(--shadow);display:flex;gap:12px;align-items:center}.quality .checkicon{width:42px;height:42px;border-radius:15px;background:#eaf4ff;color:var(--blue);display:grid;place-items:center;flex:0 0 auto}.quality svg{width:24px;height:24px}.quality strong{display:block;line-height:1.2}.quality span{font-size:13px;color:var(--muted)}
+    section{padding:82px 0}.section-title{text-align:center;max-width:760px;margin:0 auto 38px}.section-title h2{font-size:clamp(31px,4vw,48px);line-height:1.12;letter-spacing:-.045em;color:#071f46}.section-title h2 span{color:var(--blue)}.section-title p{color:var(--muted);margin-top:14px;font-size:17px}
+    .services-wrap{background:linear-gradient(180deg,#f7fbff,#fff);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+    .service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.service-card{background:#fff;border:1px solid var(--line);border-radius:25px;overflow:hidden;box-shadow:var(--shadow2);transition:.2s ease}.service-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}.service-img{height:214px;overflow:hidden}.service-img img{width:100%;height:100%;object-fit:cover;transition:.35s ease}.service-card:hover .service-img img{transform:scale(1.04)}.service-body{padding:0 22px 24px;position:relative}.service-icon{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--blue),#0757c5);color:#fff;border:6px solid #fff;box-shadow:0 10px 22px rgba(17,103,216,.25);margin-top:-29px;margin-bottom:13px}.service-icon svg{width:27px;height:27px}.service-card h3{font-size:20px;line-height:1.2;margin-bottom:9px}.service-card p{color:var(--muted);font-size:15px;margin-bottom:15px}.service-card ul{list-style:none;display:grid;gap:8px;margin-bottom:16px}.service-card li{font-size:14px;color:#33445b;display:flex;gap:8px;align-items:flex-start}.service-card li:before{content:"✓";width:18px;height:18px;border-radius:50%;background:#e8f2ff;color:var(--blue);display:inline-grid;place-items:center;font-weight:900;font-size:12px;flex:0 0 auto;margin-top:2px}.learn{color:var(--blue);font-weight:800;font-size:14px;display:inline-flex;align-items:center;gap:8px}.eco-strip{margin-top:22px;background:linear-gradient(135deg,#eef7ff,#fff);border:1px solid var(--line);border-radius:24px;padding:24px 28px;display:flex;align-items:center;justify-content:space-between;gap:20px}.eco-strip .eco-left{display:flex;gap:16px;align-items:center}.eco-strip .leaf{width:48px;height:48px;border-radius:16px;background:#eaf4ff;color:var(--blue);display:grid;place-items:center;flex:0 0 auto}.eco-strip svg{width:25px;height:25px}.eco-strip b{display:block;color:var(--blue);font-size:18px}.eco-strip span{color:var(--muted)}
+    .about-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:48px;align-items:center}.about-img{border-radius:32px;overflow:hidden;border:9px solid #fff;box-shadow:var(--shadow)}.about-img img{height:520px;width:100%;object-fit:cover}.content h2{font-size:clamp(32px,4vw,48px);line-height:1.12;letter-spacing:-.045em;color:#071f46;margin-bottom:16px}.content p{color:var(--muted);font-size:17px}.checks{display:grid;gap:14px;margin-top:24px}.check{display:flex;gap:13px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 8px 22px rgba(8,45,100,.04)}.tick{width:27px;height:27px;border-radius:50%;background:#eaf4ff;color:var(--blue);display:grid;place-items:center;font-weight:900;flex:0 0 auto}.check b{display:block}.check span{font-size:14px;color:var(--muted)}
+    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.step{background:#fff;border:1px solid var(--line);border-radius:25px;padding:28px;box-shadow:var(--shadow2)}.step-num{font-size:44px;font-weight:900;color:#d3e8ff;line-height:1}.step h3{font-size:20px;margin:12px 0 8px}.step p{color:var(--muted)}
+    .cta{padding-top:30px}.quote{background:linear-gradient(135deg,#071f46,#1167d8);color:#fff;border-radius:34px;padding:46px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;box-shadow:var(--shadow)}.quote h2{font-size:clamp(28px,4vw,44px);line-height:1.12;letter-spacing:-.045em}.quote p{opacity:.9;margin-top:10px;max-width:720px}.quote .btn{background:#fff;color:var(--blue)}
+    .contact{background:#f4faff}.contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:28px}.contact-card,.form{background:#fff;border:1px solid var(--line);border-radius:28px;padding:28px;box-shadow:var(--shadow2)}.contact-card h2{font-size:34px;line-height:1.12;letter-spacing:-.04em;margin-bottom:10px}.contact-card p{color:var(--muted);margin-bottom:14px}.contact-item{display:flex;gap:13px;padding:16px 0;border-bottom:1px solid var(--line)}.contact-item:last-child{border-bottom:0}.contact-item svg{width:24px;height:24px;color:var(--blue);flex:0 0 auto}.contact-item b{display:block}.contact-item span{color:var(--muted)}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:flex;flex-direction:column;gap:7px}.full{grid-column:1/-1}label{font-size:13px;font-weight:800;color:#334b63}input,select,textarea{width:100%;border:1px solid #d8e8f7;border-radius:15px;padding:14px 15px;font:inherit;background:#fbfdff;color:var(--text)}textarea{min-height:130px;resize:vertical}input:focus,select:focus,textarea:focus{outline:3px solid #e1f1ff;border-color:var(--blue)}
+    footer{background:#071f46;color:#cdd8e8;padding:34px 0}.footer-grid{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}.footer-grid strong{color:#fff}.footer-links{display:flex;gap:20px;font-size:14px}
+    @media(max-width:1050px){.service-grid{grid-template-columns:1fr 1fr}.hero-grid,.about-grid,.contact-grid{grid-template-columns:1fr}.hero-img img{height:480px}.quality{left:18px}.quote{grid-template-columns:1fr}.navlinks,.nav .btn-primary{display:none}.mobile-menu{display:block}}
+    @media(max-width:720px){.topbar{display:none}.hero{padding:45px 0 35px}.hero-actions .btn{width:100%}.stats{grid-template-columns:1fr}.hero-img img{height:380px}.service-grid,.steps,.form-grid{grid-template-columns:1fr}.service-card{display:grid;grid-template-columns:110px 1fr;align-items:stretch}.service-img{height:100%}.service-body{padding:18px}.service-icon{width:48px;height:48px;margin:0 0 10px;border-width:4px}.service-card ul{display:none}.eco-strip{display:block;text-align:left}.eco-strip .btn{width:100%;margin-top:16px}.about-img img{height:360px}.quote{padding:30px;border-radius:25px}section{padding:58px 0}.footer-links{display:none}}
+    @media(max-width:460px){.container{width:91%}.brand-logo{height:46px;max-width:165px}.hero h1{font-size:38px}.service-card{grid-template-columns:1fr}.service-img{height:178px}.section-title{text-align:left}.section-title h2{font-size:32px}.btn{width:100%;padding:14px 16px}.contact-card,.form{padding:22px}}
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container">
+      <div class="left">
+        <span class="mini"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21s7-5 7-12a7 7 0 1 0-14 0c0 7 7 12 7 12Z" stroke="currentColor" stroke-width="2"/><path d="M12 12a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" stroke="currentColor" stroke-width="2"/></svg> Paris & Île-de-France</span>
+      </div>
+      <div class="right">
+        <span class="mini"><svg viewBox="0 0 24 24" fill="none"><path d="M6 3h4l2 5-3 2c1 3 3 5 6 6l2-3 5 2v4c0 1-1 2-2 2C10 21 3 14 3 5c0-1 1-2 3-2Z" stroke="currentColor" stroke-width="2"/></svg> 07.68.29.05.46</span>
+        <span class="mini"><svg viewBox="0 0 24 24" fill="none"><path d="M4 6h16v12H4V6Zm0 0 8 7 8-7" stroke="currentColor" stroke-width="2"/></svg> sngclean94@gmail.com</span>
+      </div>
+    </div>
+  </div>
+
+  <header class="nav">
+    <div class="container">
+      <a class="brand" href="#" aria-label="SNG75 - Entreprise de nettoyage">
+        <img class="brand-logo" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAyAAAAD6CAYAAABZPSO8AAAACXBIWXMAAAsTAAALEwEAmpwYAAAGz2lUWHRYTUw6Y29tLmFkb2JlLnhtcAAAAAAAPD94cGFja2V0IGJlZ2luPSLvu78iIGlkPSJXNU0wTXBDZWhpSHpyZVN6TlRjemtjOWQiPz4gPHg6eG1wbWV0YSB4bWxuczp4PSJhZG9iZTpuczptZXRhLyIgeDp4bXB0az0iQWRvYmUgWE1QIENvcmUgNS42LWMxNDUgNzkuMTYzNDk5LCAyMDE4LzA4LzEzLTE2OjQwOjIyICAgICAgICAiPiA8cmRmOlJERiB4bWxuczpyZGY9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkvMDIvMjItcmRmLXN5bnRheC1ucyMiPiA8cmRmOkRlc2NyaXB0aW9uIHJkZjphYm91dD0iIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iIHhtbG5zOnhtcE1NPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvbW0vIiB4bWxuczpzdEV2dD0iaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wL3NUeXBlL1Jlc291cmNlRXZlbnQjIiB4bWxuczpwaG90b3Nob3A9Imh0dHA6Ly9ucy5hZG9iZS5jb20vcGhvdG9zaG9wLzEuMC8iIHhtbG5zOmRjPSJodHRwOi8vcHVybC5vcmcvZGMvZWxlbWVudHMvMS4xLyIgeG1wOkNyZWF0b3JUb29sPSJBZG9iZSBQaG90b3Nob3AgQ0MgMjAxOSAoV2luZG93cykiIHhtcDpDcmVhdGVEYXRlPSIyMDIzLTEwLTE3VDIwOjAwOjAxKzAyOjAwIiB4bXA6TWV0YWRhdGFEYXRlPSIyMDIzLTEwLTE3VDIwOjAwOjAxKzAyOjAwIiB4bXA6TW9kaWZ5RGF0ZT0iMjAyMy0xMC0xN1QyMDowMDowMSswMjowMCIgeG1wTU06SW5zdGFuY2VJRD0ieG1wLmlpZDo2NjMwMjcwYy02MjQ0LTk4NGUtYTUxYy1iZWZhNDkyYzc3YzkiIHhtcE1NOkRvY3VtZW50SUQ9ImFkb2JlOmRvY2lkOnBob3Rvc2hvcDpjMDMwYWY1Ni04MzM1LWExNGUtODU4Yi1kNWEyYmIxNDVlYzkiIHhtcE1NOk9yaWdpbmFsRG9jdW1lbnRJRD0ieG1wLmRpZDpiZjhiMTRiOC04NGZjLWZjNDAtOWFmNC1hNDJlNzliMGZiNjYiIHBob3Rvc2hvcDpDb2xvck1vZGU9IjMiIGRjOmZvcm1hdD0iaW1hZ2UvcG5nIj4gPHhtcE1NOkhpc3Rvcnk+IDxyZGY6U2VxPiA8cmRmOmxpIHN0RXZ0OmFjdGlvbj0iY3JlYXRlZCIgc3RFdnQ6aW5zdGFuY2VJRD0ieG1wLmlpZDpiZjhiMTRiOC04NGZjLWZjNDAtOWFmNC1hNDJlNzliMGZiNjYiIHN0RXZ0OndoZW49IjIwMjMtMTAtMTdUMjA6MDA6MDErMDI6MDAiIHN0RXZ0OnNvZnR3YXJlQWdlbnQ9IkFkb2JlIFBob3Rvc2hvcCBDQyAyMDE5IChXaW5kb3dzKSIvPiA8cmRmOmxpIHN0RXZ0OmFjdGlvbj0ic2F2ZWQiIHN0RXZ0Omluc3RhbmNlSUQ9InhtcC5paWQ6NjYzMDI3MGMtNjI0NC05ODRlLWE1MWMtYmVmYTQ5MmM3N2M5IiBzdEV2dDp3aGVuPSIyMDIzLTEwLTE3VDIwOjAwOjAxKzAyOjAwIiBzdEV2dDpzb2Z0d2FyZUFnZW50PSJBZG9iZSBQaG90b3Nob3AgQ0MgMjAxOSAoV2luZG93cykiIHN0RXZ0OmNoYW5nZWQ9Ii8iLz4gPC9yZGY6U2VxPiA8L3htcE1NOkhpc3Rvcnk+IDxwaG90b3Nob3A6VGV4dExheWVycz4gPHJkZjpCYWc+IDxyZGY6bGkgcGhvdG9zaG9wOkxheWVyTmFtZT0iLSBTTkc3NSAtIiBwaG90b3Nob3A6TGF5ZXJUZXh0PSItIFNORzc1IC0iLz4gPHJkZjpsaSBwaG90b3Nob3A6TGF5ZXJOYW1lPSJOZXR0b3llciBjJ2VzdCBub3RyZSBtw6l0aWVyIiBwaG90b3Nob3A6TGF5ZXJUZXh0PSJOZXR0b3llciBjJ2VzdCBub3RyZSBtw6l0aWVyIi8+IDwvcmRmOkJhZz4gPC9waG90b3Nob3A6VGV4dExheWVycz4gPC9yZGY6RGVzY3JpcHRpb24+IDwvcmRmOlJERj4gPC94OnhtcG1ldGE+IDw/eHBhY2tldCBlbmQ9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" alt="SNG75 - Nettoyer c'est notre métier">
+        <span class="brand-text">SNG75 Entreprise de nettoyage</span>
+      </a>
+      <nav class="navlinks">
+        <a href="#" class="active">Accueil</a><a href="#services">Services</a><a href="#about">À propos</a><a href="#process">Méthode</a><a href="#contact">Contact</a>
+      </nav>
+      <a class="btn btn-primary" href="#contact"><svg viewBox="0 0 24 24" fill="none"><path d="M7 3h7l4 4v14H7V3Z" stroke="currentColor" stroke-width="2"/><path d="M14 3v5h5M9 15h6M9 18h6" stroke="currentColor" stroke-width="2"/></svg>Demander un devis</a>
+      <button class="mobile-menu" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></svg></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="tag"><svg viewBox="0 0 24 24" fill="none"><path d="M4 18c4-8 9-12 16-12-1 8-5 13-13 14m0 0c0-4 2-7 6-10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> Nettoyage professionnel & éco-responsable</div>
+          <h1>Des espaces propres, sains et prêts à accueillir.</h1>
+          <p>SNG75 accompagne les particuliers, bureaux, commerces et copropriétés avec des prestations de nettoyage sérieuses, flexibles et adaptées à vos besoins.</p>
+          <div class="hero-actions"><a class="btn btn-primary" href="#contact">Recevoir un devis gratuit</a><a class="btn btn-outline" href="#services">Voir les services</a></div>
+          <div class="stats"><div class="stat"><b>100%</b><span>service personnalisé</span></div><div class="stat"><b>7j/7</b><span>selon disponibilité</span></div><div class="stat"><b>Éco</b><span>produits responsables</span></div></div>
+        </div>
+        <div class="hero-card">
+          <div class="hero-img"><img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=1200&q=85" alt="Service de nettoyage professionnel"></div>
+          <div class="quality"><span class="checkicon"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><strong>Résultat vérifié</strong><span>Une finition propre, nette et soignée.</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="services-wrap" id="services">
+      <div class="container">
+        <div class="section-title">
+          <div class="tag" style="margin-bottom:12px">Nos services</div>
+          <h2>Des prestations de nettoyage <span>adaptées à vos besoins</span></h2>
+          <p>SNG75 vous propose des solutions professionnelles pour garder vos espaces propres, agréables et bien entretenus au quotidien.</p>
+        </div>
+
+        <div class="service-grid">
+          <article class="service-card">
+            <div class="service-img"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=900&q=85" alt="Nettoyage régulier d'un intérieur"></div>
+            <div class="service-body">
+              <div class="service-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-7h6v7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <h3>Entretien régulier</h3>
+              <p>Un intérieur propre et accueillant grâce à des formules d’entretien régulières.</p>
+              <ul><li>Nettoyage des sols et surfaces</li><li>Dépoussiérage complet</li><li>Cuisine, salle de bain et sanitaires</li><li>Poubelles et finitions</li></ul>
+              <a class="learn" href="#contact">En savoir plus →</a>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <div class="service-img"><img src="https://images.unsplash.com/photo-1585421514284-efb74c2b69ba?auto=format&fit=crop&w=900&q=85" alt="Matériel de nettoyage adapté"></div>
+            <div class="service-body">
+              <div class="service-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M8 4h8M10 4v6l-4 8a2 2 0 0 0 2 3h8a2 2 0 0 0 2-3l-4-8V4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <h3>Matériel adapté</h3>
+              <p>Nous utilisons du matériel professionnel et des produits efficaces pour un résultat impeccable.</p>
+              <ul><li>Équipements professionnels</li><li>Produits éco-responsables</li><li>Technologies modernes</li><li>Résultats durables</li></ul>
+              <a class="learn" href="#contact">En savoir plus →</a>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <div class="service-img"><img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=900&q=85" alt="Salle de bain propre et hygiénique"></div>
+            <div class="service-body">
+              <div class="service-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8L12 3ZM19 14l.9 2.1L22 17l-2.1.9L19 20l-.9-2.1L16 17l2.1-.9L19 14ZM5 14l.9 2.1L8 17l-2.1.9L5 20l-.9-2.1L2 17l2.1-.9L5 14Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
+              <h3>Hygiène impeccable</h3>
+              <p>Une hygiène irréprochable pour des espaces sains, propres et agréables à vivre.</p>
+              <ul><li>Désinfection complète</li><li>Élimination des bactéries</li><li>Parfums frais et durables</li><li>Contrôle qualité rigoureux</li></ul>
+              <a class="learn" href="#contact">En savoir plus →</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="eco-strip">
+          <div class="eco-left"><span class="leaf"><svg viewBox="0 0 24 24" fill="none"><path d="M4 18c4-8 9-12 16-12-1 8-5 13-13 14m0 0c0-4 2-7 6-10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><div><b>Engagés pour la propreté et l’environnement</b><span>Nous privilégions des solutions efficaces et plus respectueuses pour votre santé et pour la planète.</span></div></div>
+          <a class="btn btn-outline" href="#process">Découvrir notre méthode</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container about-grid">
+        <div class="about-img"><img src="https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?auto=format&fit=crop&w=1000&q=85" alt="Équipe de nettoyage professionnelle"></div>
+        <div class="content">
+          <div class="tag">Pourquoi choisir SNG75 ?</div>
+          <h2>Un service clair, sérieux et organisé dès le premier contact.</h2>
+          <p>Chaque espace est différent. Nous adaptons la prestation selon vos surfaces, vos horaires, votre activité et votre niveau d’exigence.</p>
+          <div class="checks">
+            <div class="check"><span class="tick">✓</span><div><b>Nettoyage personnalisé</b><span>Un plan adapté à votre fréquence, vos priorités et vos contraintes.</span></div></div>
+            <div class="check"><span class="tick">✓</span><div><b>Intervention soignée</b><span>Attention aux détails : sols, surfaces, sanitaires et zones sensibles.</span></div></div>
+            <div class="check"><span class="tick">✓</span><div><b>Communication simple</b><span>Un contact direct pour organiser vos demandes rapidement.</span></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="process" class="services-wrap">
+      <div class="container">
+        <div class="section-title"><h2>Une méthode simple en <span>3 étapes</span></h2><p>Nous rendons la demande de nettoyage rapide, claire et sans complication.</p></div>
+        <div class="steps">
+          <article class="step"><div class="step-num">01</div><h3>Échange rapide</h3><p>Vous nous contactez avec votre besoin, la surface et la fréquence souhaitée.</p></article>
+          <article class="step"><div class="step-num">02</div><h3>Devis personnalisé</h3><p>Nous proposons une solution claire avec prestations, horaires et détails d’intervention.</p></article>
+          <article class="step"><div class="step-num">03</div><h3>Intervention soignée</h3><p>Notre équipe intervient avec le matériel adapté et vérifie la qualité du résultat final.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="container">
+        <div class="quote">
+          <div><h2>Besoin d’un nettoyage fiable et professionnel ?</h2><p>Parlez-nous de votre espace. Nous vous répondrons avec une proposition adaptée, claire et sans engagement.</p></div>
+          <a class="btn" href="mailto:sngclean94@gmail.com">Contacter SNG75</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="container contact-grid">
+        <div class="contact-card">
+          <div class="tag">Contact</div><h2>Demandez votre devis gratuit</h2><p>Expliquez votre besoin et nous vous recontacterons rapidement.</p>
+          <div class="contact-item"><svg viewBox="0 0 24 24" fill="none"><path d="M4 6h16v12H4V6Zm0 0 8 7 8-7" stroke="currentColor" stroke-width="2"/></svg><div><b>Email</b><span>sngclean94@gmail.com</span></div></div>
+          <div class="contact-item"><svg viewBox="0 0 24 24" fill="none"><path d="M6 3h4l2 5-3 2c1 3 3 5 6 6l2-3 5 2v4c0 1-1 2-2 2C10 21 3 14 3 5c0-1 1-2 3-2Z" stroke="currentColor" stroke-width="2"/></svg><div><b>Téléphone</b><span>07.68.29.05.46</span></div></div>
+          <div class="contact-item"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21s7-5 7-12a7 7 0 1 0-14 0c0 7 7 12 7 12Z" stroke="currentColor" stroke-width="2"/><path d="M12 12a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" stroke="currentColor" stroke-width="2"/></svg><div><b>Zone</b><span>Paris & Île-de-France</span></div></div>
+        </div>
+        <form class="form" action="mailto:sngclean94@gmail.com" method="post" enctype="text/plain">
+          <div class="form-grid">
+            <div class="field"><label>Nom</label><input type="text" name="Nom" placeholder="Votre nom"></div><div class="field"><label>Téléphone</label><input type="tel" name="Telephone" placeholder="Votre numéro"></div>
+            <div class="field"><label>Email</label><input type="email" name="Email" placeholder="votre@email.com"></div><div class="field"><label>Service souhaité</label><select name="Service"><option>Entretien régulier</option><option>Bureaux & locaux</option><option>Remise en état</option><option>Autre demande</option></select></div>
+            <div class="field full"><label>Message</label><textarea name="Message" placeholder="Décrivez votre besoin, la surface et la fréquence souhaitée..."></textarea></div><div class="field full"><button class="btn btn-primary" type="submit">Envoyer la demande</button></div>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="container footer-grid"><div><strong>SNG75</strong><br>Entreprise de nettoyage professionnel</div><div class="footer-links"><a href="#services">Services</a><a href="#about">À propos</a><a href="#contact">Contact</a></div><div>© 2026 SNG75. Tous droits réservés.</div></div></footer>
+</body>
+</html>
